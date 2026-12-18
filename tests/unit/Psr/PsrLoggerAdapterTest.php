@@ -16,6 +16,8 @@ use Psr\Log\LogLevel;
  */
 class PsrLoggerAdapterTest extends TestCase
 {
+    use \LegacyAttributeAssertions;
+
     public function testClientAccessors()
     {
         $client = new Logger();
@@ -68,7 +70,7 @@ class PsrLoggerAdapterTest extends TestCase
         $adapter->$level($message);
     }
 
-    public function dataForTestLevel()
+    public static function dataForTestLevel()
     {
         return [
             0 => [LogLevel::EMERGENCY, Notification::LVL_PANIC],

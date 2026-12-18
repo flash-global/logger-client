@@ -23,7 +23,7 @@ class ContextExtractorTest extends Unit
         $this->assertEquals($expected, $extractor->extract($context));
     }
 
-    public function dataForTestExtractor()
+    public static function dataForTestExtractor()
     {
         return [
             0 => [
