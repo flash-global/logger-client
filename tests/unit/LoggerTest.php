@@ -9,6 +9,8 @@ use Fei\Service\Logger\Client\Logger;
 
 class LoggerTest extends Unit
 {
+    use \LegacyAttributeAssertions;
+
     /**
      * @var \UnitTester
      */
@@ -52,7 +54,7 @@ class LoggerTest extends Unit
         $logger->setBaseUrl('http://azeaze.fr/');
 
         $notification = new Notification();
-        $notification->setMessage($this->faker->sentence);
+        $notification->setMessage($this->faker->sentence());
         $notification->setLevel(Notification::LVL_ERROR);
 
         $transport = $this->createMock(SyncTransportInterface::class);
@@ -68,7 +70,7 @@ class LoggerTest extends Unit
         $logger->setBaseUrl('http://azeaze.fr/');
 
         $notification = new Notification();
-        $notification->setMessage($this->faker->sentence);
+        $notification->setMessage($this->faker->sentence());
         $notification->setLevel(Notification::LVL_ERROR);
 
         $transport = $this->createMock(SyncTransportInterface::class);
@@ -85,7 +87,7 @@ class LoggerTest extends Unit
         $logger->setBaseUrl('http://azeaze.fr/');
 
         $notification = new Notification();
-        $notification->setMessage($this->faker->sentence);
+        $notification->setMessage($this->faker->sentence());
         $notification->setLevel(Notification::LVL_ERROR);
 
         $logger->setTransport($this->createMock(SyncTransportInterface::class));
@@ -96,8 +98,9 @@ class LoggerTest extends Unit
 
         $notify();
 
-        $this->assertEquals(
-            'Tests\Fei\Service\Logger\Client\LoggerTest->Tests\Fei\Service\Logger\Client\{closure}',
+        // Since PHP 8.4 a closure is named after the method and the line that declare it.
+        $this->assertStringStartsWith(
+            'Tests\Fei\Service\Logger\Client\LoggerTest->{closure:' . __METHOD__ . '():',
             $notification->getBackTrace()[0]['method']
         );
     }
@@ -107,7 +110,7 @@ class LoggerTest extends Unit
         $logger->setOption(Logger::OPTION_HEADER_AUTHORIZATION, 'toto');
 
         $notification = new Notification();
-        $notification->setMessage($this->faker->sentence);
+        $notification->setMessage($this->faker->sentence());
         $notification->setLevel(Notification::LVL_ERROR);
 
         $logger->notify($notification);
@@ -126,14 +129,14 @@ class LoggerTest extends Unit
         $logger->setOption(Logger::OPTION_LOGFILE, __DIR__ . '/test.log');
 
         $notification = new Notification();
-        $notification->setMessage($this->faker->sentence);
+        $notification->setMessage($this->faker->sentence());
         $notification->setLevel(Notification::LVL_ERROR);
 
         $logger->notify($notification);
 
         $this->assertTrue(file_exists($logger->getOption(Logger::OPTION_LOGFILE)));
 
-        $this->assertRegExp(
+        $this->assertMatchesRegularExpression(
             '/^\[(.*)\] this is a message$/',
             file_get_contents($logger->getOption(Logger::OPTION_LOGFILE))
         );
