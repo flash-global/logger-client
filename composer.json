@@ -15,8 +15,6 @@
       "homepage": "http://yoctu.com/"
     }
   ],
-  "minimum-stability": "dev",
-  "prefer-stable": true,
   "repositories": [
     {
       "type": "git",
@@ -33,8 +31,8 @@
   ],
   "require": {
     "php": "^8.4",
-    "fei/api-client": "dev-migration-php-8.5",
-    "fei/logger-common": "dev-migration-php-8.5",
+    "fei/api-client": "^3.0",
+    "fei/logger-common": "^2.0",
     "psr/log": "^1.1.4 || ^2.0 || ^3.0"
   },
   "require-dev": {
